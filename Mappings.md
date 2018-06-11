@@ -1,6 +1,5 @@
-In Hyperdoc, a _schema_ is called a _mapping_, and Hyperdoc is schemaless. It means that you don't need to define a _mapping_ for your nodes beforehand. Hyperdoc will guess from your node inputs what's the _mapping_ looks like. Alternatively, if you didn't want Hyperdoc to guess the _mapping_, you would be able to declare it in advance.
+A node schema in Hyperdoc is called a _mapping_, and, as its name suggests, it is used keep data consistent among nodes of the same kind. Hyperdoc is schemaless by nature. You don't need to define a _mapping_ before creating a node. However, if you didn't want Hyperdoc to guess the _mapping_ for your nodes, you could define them beforehand. To read more about how Hyperdoc automatically create mappings, read the [Schemaless](Schemaless) page.
 
-# Mapping
 
 ## Model
 
