@@ -73,18 +73,18 @@ _**Movie**_
       type: "string",
       mandatory: true,
       multiple: false
-    }
+    },
     year: {
       type: "date",
       mandatory: true,
       multiple: false
-    }
+    },
     director: {
       type: "node",
       mandatory: true,
-      multiple: false
+      multiple: false,
       mapping: "director"
-    }
+    },
     cast: {
       type: "node",
       mandatory: false,
