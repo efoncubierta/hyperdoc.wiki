@@ -1,5 +1,15 @@
-A node schema in Hyperdoc is called a _mapping_, and, as its name suggests, it is used keep data consistent among nodes of the same kind. Hyperdoc is schemaless by nature. You don't need to define a _mapping_ before creating a node. However, if you didn't want Hyperdoc to guess the _mapping_ for your nodes, you could define them beforehand. To read more about how Hyperdoc automatically create mappings, read the [Schemaless](Schemaless) page.
+A _mapping_ is used to define how a node is structured (i.e. its schema). All nodes in Hyperdoc must be created according to a _mapping_, which define:
+* strictness level
+* type of each property (i.e. string, float, integer, boolean, date, nested, node or resource)
+* which properties are mandatory
+* which properties are multi-valued
+* for a nested property, how its sub-properties are defined
+* for a node property, which is the mapping of the target node
 
+Mappings can be created with different levels of strictness:
+* **free**: A free mapping is schemaless. Node properties are not validated. In fact, two nodes with the same free mapping can have different sets of properties.
+* **organic**: An organic mapping is also schemaless, but only for the first instances of a property. For example, if a node is created with a property _year_ of type _string_, a second node cannot be created with a property _year_ of type _integer_. However, that second node can be created with new properties. The mapping grows, that's why it is called organic ;-)
+* **strict**: A strict mapping is not schemaless. It must be defined before any node is created. All nodes must be created exactly as the mapping defines them.
 
 ## Model
 
@@ -8,10 +18,16 @@ _**Mapping**_
 {
   mappingId: <<uuid>>,
   name: <<string>>,
+  type: <<MappingType>>,
   properties: {
     <<string>>: <<MappingPropertyType>>
   }
 }
+```
+
+_**MappingType**_
+```typescript
+<<"strict" | "organic" | "free">>
 ```
 
 _**MappingProperty**_
